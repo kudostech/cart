@@ -1,5 +1,22 @@
+
+
 function QuantitySelector() {
-  return <div>Product List</div>;
+  return (
+  <div>
+      <button>
+        -
+      </button>
+      <span>
+        1
+      </span>
+      <button>
+        +
+      </button>
+
+  </div>
+
+
+  )
 }
 
 export default QuantitySelector;
