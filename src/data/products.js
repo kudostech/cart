@@ -1,0 +1,48 @@
+const products = [
+  {
+    id: 1,
+    name: "KIXY Mono Florist",
+    category: "CLEAN",
+    color: "Sage/Lemon",
+    size: "US MEN5",
+    price: 48.5,
+    quantity: 1,
+    selected: true,
+    image: "/shoe1.png",
+  },
+  {
+    id: 2,
+    name: "KIXY Ease Slide",
+    category: "DAILY",
+    color: "Black",
+    size: "US MEN5",
+    price: 48,
+    quantity: 1,
+    selected: true,
+    image: "/shoe2.png",
+  },
+  {
+    id: 3,
+    name: "KIXY Urban Chunk",
+    category: "STREET",
+    color: "Green/White",
+    size: "US MEN5",
+    price: 62.25,
+    quantity: 1,
+    selected: false,
+    image: "/shoe3.png",
+  },
+  {
+    id: 4,
+    name: "KIXY Pop Rainbow",
+    category: "PLAYFUL",
+    color: "Purple/Rainbow",
+    size: "US MEN5",
+    price: 42.3,
+    quantity: 1,
+    selected: false,
+    image: "/shoe4.png",
+  },
+];
+
+export default products;

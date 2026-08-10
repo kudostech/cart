@@ -1,35 +1,86 @@
+import Header from "./components/Header";
+import Navbar from "./components/Navbar";
+import BreadCrumb from "./components/BreadCrumb";
+import Cart from "./components/Cart";
+import Summary from "./components/Summary"
+import products from "./data/products";
 import { useState } from "react";
-import products from "./data/product";
-import ProductList from "./components/ProductList";
 
 function App() {
-  const [cart, setCart] = useState(products)
+ const [cartItems, setCartItems] = useState(products);
 
-  const updateQuantity =(id, amount) => {
+  const toggleSelect = (id) => {
+    setCartItems((currentItems) =>
+      currentItems.map((item) =>
+        item.id === id
+          ? {
+            ...item,
+            selected: !item.selected,
+          }
+          : item
+      )
+    );
+  };
 
-    setCart(
-    cart.map((product) => {
-    if(product.id === id){
-    return{
+  const toggleSelectAll = (isChecked) => {
+    setCartItems((currentItems) =>
+      currentItems.map((item) => ({
+        ...item,
+        selected: isChecked,
+      }))
+    );1
+  };
 
-      ...product,
-      quantity: product.quantity + amount
-    }
+  const allSelected = cartItems.every((item) => item.selected);
 
-    }
-
-
-    })
-
-    )
+  const updateQuantity = (id, amount) => {
+    setCartItems((currentItems) =>
+      currentItems.map((item) =>
+        item.id === id ? { ...item, quantity: Math.max(1, item.quantity + amount) } : item
+      )
+    );
   }
 
+
+
+  const deleteItem = (id) => {
+    setCartItems((currentItems) =>
+      currentItems.filter((item) => item.id !== id)
+    );
+  }
+
+  const deleteSelected = () => {
+    setCartItems((currentItems) =>
+    currentItems.filter((item) => !item.selected) );
+
+  }
+
+  const selectedItems = cartItems.filter((item) => item.selected);
+
+ 
+
   return (
-    <div>
-      <h1>Shopping Cart Summary</h1>
-      <ProductList cart={cart}  />
+    <div className="min-h-screen bg-gray-100">
+      <Header />
+      <Navbar />
+      <BreadCrumb />
+
+      <main className="max-w-7xl mx-auto grid grid-cols-3 gap-8 mt-8 px-6">
+        <div className="col-span-2">
+          <Cart cartItems={cartItems}
+            updateQuantity={updateQuantity}
+            deleteItem={deleteItem}
+            toggleSelect={toggleSelect}
+            toggleSelectAll={toggleSelectAll}
+            allSelected={allSelected}
+            deleteSelected ={deleteSelected}
+          />
+        </div>
+
+        <Summary cartItems={cartItems} selectedItems={selectedItems} />
+      </main>
     </div>
   );
 }
 
-export default App;
+export default App; 
