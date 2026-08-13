@@ -1,49 +1,73 @@
 import CartItem from "./CartItem";
 
-function Cart({ cartItems, updateQuantity, deleteItem, deleteSelected, toggleSelect, toggleSelectAll, allSelected }) {
+function Cart({
+  cartItems,
+  updateQuantity,
+  deleteItem,
+  deleteSelected,
+  toggleSelect,
+  toggleSelectAll,
+  allSelected,
+}) {
+  if (cartItems.length === 0) {
+    return (
+      <div className="rounded-lg bg-white p-10 text-center">
+        <h2 className="text-2xl font-bold">
+          Your cart is empty
+        </h2>
 
-if(!cartItems || cartItems.length === 0) {
-  return (
-    <div className="bg-white rounded-lg p-6 shadow">
-      <h2 className="text-xl font-bold mb-6">Your Cart is Empty</h2>
-      <p className="text-gray-600">Looks like you haven't added any items to your cart yet.</p>
-    </div>
-  );
-}
+        <p className="mt-2 text-gray-500">
+          Add some products to your cart to get started.
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
+    <div className="rounded-lg bg-white p-6">
+
+      
+
+      {/* Cart Header */}
+      <div className="mb-4 flex items-center justify-between">
+
         <label className="flex items-center gap-2">
-
           <input
             type="checkbox"
             checked={allSelected}
-            onChange={(e) => toggleSelectAll(e.target.checked)
+            onChange={(e) =>
+              toggleSelectAll(e.target.checked)
             }
+            className="h-5 w-5"
           />
-          <span>Select All</span>
 
-        </label >
+          <span className="font-medium">
+            Select All
+          </span>
+        </label>
 
-        <button onClick={deleteSelected}
-          className=" rounded-md font-bold text-red-800 px-4 py-2 text-white"
+        <button
+          onClick={deleteSelected}
+          className="text-sm text-red-500 hover:text-red-700"
         >
-          DELETE ALL
+          Delete Selected
         </button>
 
+      </div>
 
-      </div >
+      {/* Cart Items */}
+      <div>
+        {cartItems.map((item) => (
+          <CartItem
+            key={item.id}
+            item={item}
+            updateQuantity={updateQuantity}
+            deleteItem={deleteItem}
+            toggleSelect={toggleSelect}
+          />
+        ))}
+      </div>
 
-      {cartItems.map((item) => (
-        <CartItem
-          key={item.id}
-          item={item}
-          updateQuantity={updateQuantity}
-          deleteItem={deleteItem}
-          toggleSelect={toggleSelect}
-        />
-      ))}
     </div>
   );
 }

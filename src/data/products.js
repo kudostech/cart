@@ -8,7 +8,7 @@ const products = [
     price: 48.5,
     quantity: 1,
     selected: true,
-    image: "/shoe1.png",
+    image: "/shoe1.jpg",
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ const products = [
     price: 48,
     quantity: 1,
     selected: true,
-    image: "/shoe2.png",
+    image: "/shoe2.jpg",
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const products = [
     price: 62.25,
     quantity: 1,
     selected: false,
-    image: "/shoe3.png",
+    image: "/shoe3.jpg",
   },
   {
     id: 4,
@@ -41,7 +41,7 @@ const products = [
     price: 42.3,
     quantity: 1,
     selected: false,
-    image: "/shoe4.png",
+    image: "/shoe4.jpg",
   },
 ];
 

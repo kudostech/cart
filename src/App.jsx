@@ -8,6 +8,20 @@ import { useState } from "react";
 
 function App() {
  const [cartItems, setCartItems] = useState(products);
+  const [searchTerm, setSearchTerm] = useState("");
+
+
+const filteredItems = cartItems.filter((item) => {
+  const search = searchTerm.toLowerCase();
+
+  return (
+    item.name.toLowerCase().includes(search) ||
+    item.category.toLowerCase().includes(search) ||
+    item.color.toLowerCase().includes(search) ||
+    item.size.toLowerCase().includes(search)
+  );
+});
+
 
   const toggleSelect = (id) => {
     setCartItems((currentItems) =>
@@ -31,7 +45,9 @@ function App() {
     );1
   };
 
-  const allSelected = cartItems.every((item) => item.selected);
+  const allSelected = 
+  cartItems.length > 0 && 
+  cartItems.every((item) => item.selected);
 
   const updateQuantity = (id, amount) => {
     setCartItems((currentItems) =>
@@ -62,12 +78,12 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-100">
       <Header />
-      <Navbar />
+      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
       <BreadCrumb />
 
       <main className="max-w-7xl mx-auto grid grid-cols-3 gap-8 mt-8 px-6">
         <div className="col-span-2">
-          <Cart cartItems={cartItems}
+          <Cart cartItems={filteredItems}
             updateQuantity={updateQuantity}
             deleteItem={deleteItem}
             toggleSelect={toggleSelect}

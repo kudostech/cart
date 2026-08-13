@@ -1,4 +1,4 @@
-function Navbar() {
+function Navbar({ searchTerm, setSearchTerm }) {
   return (
     < div className="bg-white shadow-md p-4 flex items-center ">
       <div className="text-2xl font-bold flex gap-10 flex-1 p-2 items-center ">
@@ -6,9 +6,10 @@ function Navbar() {
           EN
         </button>
 
-        <input className="
-        w-2/3
-         border border-5 font-light border-black rounded-xl text-sm px-6 py-2"
+        <input 
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        className=" w-2/3 border border-5 font-light border-black rounded-xl text-sm px-6 py-2"
           placeholder="Search name,category etc..."
 
         />
@@ -22,7 +23,7 @@ function Navbar() {
       <div className="flex flex-1 gap-4 justify-end">
         <h1 className="text-sm font-light px-4 py-2">LOVED</h1>
         < h1 className="text-sm font-light px-4 py-2">CART</h1>
-        <button className="border border-5  text-sm  px-4 py-2 rounded-xl hover:bg-blue-600">
+        <button className="border border-5  text-sm  px-4 py-2 rounded-xl ">
           DIMS
         </button>
 
