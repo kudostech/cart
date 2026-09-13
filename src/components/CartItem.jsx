@@ -7,8 +7,6 @@ function CartItem({
 }) {
   return (
     <div className="flex items-center gap-5 border-b border-gray-200 py-6">
-
-      {/* Checkbox */}
       <input
         type="checkbox"
         checked={item.selected}

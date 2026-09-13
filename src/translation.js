@@ -1,0 +1,51 @@
+const translations = {
+  English: {
+    shipping: "Free Shipping to EU, ID, UK, US & CAN",
+    cart: "Cart",
+    selectAll: "Select All",
+    deleteSelected: "Delete Selected",
+    orderSummary: "Order Summary",
+    totalItems: "Total Items",
+    subtotal: "Subtotal",
+    shipping: "Shipping",
+    tax: "Tax",
+    total: "Total",
+    promoCode: "Promo Code",
+    apply: "Apply",
+    search: "Search products...",
+  },
+
+  French: {
+    shipping: "Livraison gratuite vers l'UE, l'ID, le Royaume-Uni, les États-Unis et le Canada",
+    cart: "Panier",
+    selectAll: "Tout sélectionner",
+    deleteSelected: "Supprimer la sélection",
+    orderSummary: "Résumé de la commande",
+    totalItems: "Nombre total d'articles",
+    subtotal: "Sous-total",
+    shipping: "Livraison",
+    tax: "Taxe",
+    total: "Total",
+    promoCode: "Code promo",
+    apply: "Appliquer",
+    search: "Rechercher des produits...",
+  },
+
+  Spanish: {
+    shipping: "Envío gratis a la UE, ID, Reino Unido, EE. UU. y Canadá",
+    cart: "Carrito",
+    selectAll: "Seleccionar todo",
+    deleteSelected: "Eliminar seleccionados",
+    orderSummary: "Resumen del pedido",
+    totalItems: "Artículos totales",
+    subtotal: "Subtotal",
+    shipping: "Envío",
+    tax: "Impuesto",
+    total: "Total",
+    promoCode: "Código promocional",
+    apply: "Aplicar",
+    search: "Buscar productos...",
+  },
+};
+
+export default translations;

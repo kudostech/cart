@@ -5,15 +5,16 @@ import Cart from "./components/Cart";
 import Summary from "./components/Summary"
 import products from "./data/products";
 import { useState } from "react";
+import translations from "./translation";
 
 function App() {
- const [cartItems, setCartItems] = useState(products);
-  const [searchTerm, setSearchTerm] = useState("");
-
+const [cartItems, setCartItems] = useState(products);
+const [searchTerm, setSearchTerm] = useState("");
+const [selectedLanguage, setSelectedLanguage] = useState("En");
+const t = translations[selectedLanguage];
 
 const filteredItems = cartItems.filter((item) => {
   const search = searchTerm.toLowerCase();
-
   return (
     item.name.toLowerCase().includes(search) ||
     item.category.toLowerCase().includes(search) ||
@@ -21,7 +22,6 @@ const filteredItems = cartItems.filter((item) => {
     item.size.toLowerCase().includes(search)
   );
 });
-
 
   const toggleSelect = (id) => {
     setCartItems((currentItems) =>
@@ -57,8 +57,6 @@ const filteredItems = cartItems.filter((item) => {
     );
   }
 
-
-
   const deleteItem = (id) => {
     setCartItems((currentItems) =>
       currentItems.filter((item) => item.id !== id)
@@ -72,28 +70,28 @@ const filteredItems = cartItems.filter((item) => {
   }
 
   const selectedItems = cartItems.filter((item) => item.selected);
-
- 
-
   return (
     <div className="min-h-screen bg-gray-100">
-      <Header />
-      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      <Header t={t} />
+      <Navbar searchTerm={searchTerm} setSearchTerm={setSearchTerm} 
+      selectedLanguage={selectedLanguage} setSelectedLanguage={setSelectedLanguage} />
       <BreadCrumb />
-
       <main className="max-w-7xl mx-auto grid grid-cols-3 gap-8 mt-8 px-6">
         <div className="col-span-2">
-          <Cart cartItems={filteredItems}
+          <Cart cartItems={cartItems}
+            filteredItems={filteredItems}
             updateQuantity={updateQuantity}
             deleteItem={deleteItem}
             toggleSelect={toggleSelect}
             toggleSelectAll={toggleSelectAll}
             allSelected={allSelected}
             deleteSelected ={deleteSelected}
+            t={t}
           />
         </div>
-
-        <Summary cartItems={cartItems} selectedItems={selectedItems} />
+        <Summary cartItems={cartItems} selectedItems={selectedItems} 
+        t={t}
+        />
       </main>
     </div>
   );

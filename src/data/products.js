@@ -7,7 +7,7 @@ const products = [
     size: "US MEN5",
     price: 48.5,
     quantity: 1,
-    selected: true,
+    selected: false,
     image: "/shoe1.jpg",
   },
   {
@@ -18,7 +18,7 @@ const products = [
     size: "US MEN5",
     price: 48,
     quantity: 1,
-    selected: true,
+    selected: false,
     image: "/shoe2.jpg",
   },
   {

@@ -1,12 +1,10 @@
 
 import { useState } from "react";
 
-
-function Summary({ selectedItems, toggleSelectAll, allSelected }) {
+function Summary({ selectedItems, toggleSelectAll, allSelected, t }) {
   const [promoCode, setPromoCode] = useState("");
   const [discount, setDiscount] = useState(0);
   const [error, setError] = useState("");
-
 
   const applyPromoCode = () => {
     if (promoCode === "SAVE10") {
@@ -46,15 +44,13 @@ function Summary({ selectedItems, toggleSelectAll, allSelected }) {
     <div className="bg-white rounded-lg p-6 shadow">
 
       <h2 className="text-xl font-bold mb-6">
-        Order Summary
+      {  t?.orderSummary}
       </h2>
-
-
 
       <div className="space-y-3">
         <p className="flex justify-between">
           <span>Total Items:</span>
-          <span>{totalItems}</span>
+          <span>{t?.totalItems}</span>
         </p>
         <p className="flex justify-between">
           <span>Subtotal:</span>
@@ -100,6 +96,12 @@ function Summary({ selectedItems, toggleSelectAll, allSelected }) {
           className="mt-3 w-full rounded-lg bg-black py-3 text-white"
         >
           Apply
+        </button>
+
+        <button
+          className="mt-3 w-1/2 mx-20 rounded-lg bg-blue-700 py-3 text-white"
+        >
+          Checkout
         </button>
         {discount > 0 && (
           <p className="mt-2 text-green-600">
